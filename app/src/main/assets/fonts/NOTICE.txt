@@ -1,0 +1,15 @@
+LumaGallery/app/src/main/assets/fonts/NOTICE.txt
+LumaGallery 内置的四个手写字体均来自 Google Fonts，按 SIL Open Font License 1.1 随应用分发。
+本文件列出每个字体的版权声明；OFL 1.1 全文见 https://openfontlicense.org/
+
+== mashanzheng.ttf ==
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+== zhimangxing.ttf ==
+Copyright 2018 The Zhi Mang Xing Project Authors (https://github.com/googlefonts/zhimangxing)
+
+== zcoolkuaile.ttf ==
+Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)
+
+== longcang.ttf ==
+Copyright 2018 The Long Cang Project Authors (https://github.com/googlefonts/longcang)

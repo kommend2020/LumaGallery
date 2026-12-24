@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 只暴露共享存储与缓存里的媒体，供分享隐藏文件时授权读权限 -->
+    <external-path name="luma_ext" path="." />
+    <cache-path name="luma_cache" path="." />
+    <!--
+      真隐藏的文件在应用私有目录里，别的应用连路径都拿不到。
+      分享时必须靠 FileProvider 临时授权，所以要把它挂进来。
+    -->
+    <files-path name="luma_vault" path="vault/" />
+</paths>

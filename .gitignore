@@ -1,0 +1,18 @@
+# 构建产物
+build/
+.gradle/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 本地配置（含本机 SDK 路径与签名密码，切勿提交）
+local.properties
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# 系统
+.DS_Store
+Thumbs.db

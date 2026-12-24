@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  真隐藏的私有库绝对不能进云备份。
+
+  这一条比它看起来重要：filesDir 默认是会被自动备份上传的，如果不在云端排除，
+  「只有本应用可见」的照片实际上跟着 Google / 厂商账号一起上了云——那才是最大的泄露。
+-->
+<full-backup-content>
+    <exclude domain="file" path="vault/" />
+    <exclude domain="file" path="vault" />
+</full-backup-content>

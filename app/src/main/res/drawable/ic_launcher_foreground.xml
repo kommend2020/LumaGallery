@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 竖笔：x 33..50，y 27..81，两端全圆角 -->
+    <path
+        android:fillColor="#7C5CFF"
+        android:pathData="M41.5,27a8.5,8.5 0,0 1,8.5 8.5v37a8.5,8.5 0,0 1,-8.5 8.5a8.5,8.5 0,0 1,-8.5 -8.5v-37a8.5,8.5 0,0 1,8.5 -8.5z" />
+
+    <!-- 横笔：x 33..74，y 64..81 -->
+    <path
+        android:fillColor="#7C5CFF"
+        android:pathData="M33,72.5a8.5,8.5 0,0 1,8.5 -8.5h24a8.5,8.5 0,0 1,8.5 8.5a8.5,8.5 0,0 1,-8.5 8.5h-24a8.5,8.5 0,0 1,-8.5 -8.5z" />
+
+    <!-- 青点：贴着竖笔右上，圆心 67,31 -->
+    <path
+        android:fillColor="#2FD9CB"
+        android:pathData="M67,31m-6.5,0a6.5,6.5 0,1 0,13 0a6.5,6.5 0,1 0,-13 0z" />
+</vector>
