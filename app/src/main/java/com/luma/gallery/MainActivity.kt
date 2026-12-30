@@ -2809,7 +2809,9 @@ class MainActivity : GalleryActivity(), MediaActions {
     }
 
     private fun updateAlbumBar() {
-        val inVault = isVaultFolder(folderId)
+        // 用整棵子树判断：相册挂在私密里的子文件夹上时也要显示「移除」，
+        // 否则进到私密子文件夹里，多选按钮会变成「添加」——点下去是往文件夹里塞
+        val inVault = inVaultTreeNow()
         // 短标签，和建造时保持一致；完整含义放在 contentDescription 里
         albumBarAdd.text = if (inVault) "移除" else "添加"
         albumBarAdd.contentDescription = if (inVault) "从私密文件夹移除" else "添加到文件夹"
@@ -2912,7 +2914,7 @@ class MainActivity : GalleryActivity(), MediaActions {
         if (albumSelection.isEmpty()) return
         val refs = albumSelectionRefs()
         val count = refs.size
-        if (isVaultFolder(folderId)) {
+        if (inVaultTreeNow()) {
             Sheets.showConfirm(
                 this, "把 $count 个相册从私密文件夹移除？",
                 "它们会回到相册首页，里面的内容会重新出现在「全部 / 照片 / 视频」里。", "移除"
@@ -3212,17 +3214,35 @@ class MainActivity : GalleryActivity(), MediaActions {
     private fun showVaultAlbumMenu(ref: AlbumRef, cell: View) {
         val bid = if (ref.isBucket) ref.key.removePrefix("bucket:").toLongOrNull() ?: 0L else 0L
         val realKeys = if (bid != 0L) RealVault.keysInBucket(this, bid) else emptyList()
-        val options = arrayListOf("把整个相册设为真隐藏")
+        val realCount = runCatching { RealVault.countOfAlbum(this, ref.key) }
+            .getOrDefault(realKeys.size)
+        // 私密里的相册以前没有出口：只能移文件夹，不能移相册，相册只能一直锁在私密里
+        val options = arrayListOf("移出私密文件夹", "选择", "把整个相册设为真隐藏")
         if (realKeys.isNotEmpty()) options.add("还原这个相册的真隐藏内容（${realKeys.size} 项）")
         options.add("拖拽排序")
         Sheets.showOptions(this, ref.name, options, -1) { index ->
             when (options.getOrNull(index)) {
+                "移出私密文件夹" -> {
+                    val extra = if (realCount > 0) {
+                        "\n\n注意：这个相册还有 $realCount 项「真隐藏」内容留在应用私有库里，移出相册不会把它们放回来——" +
+                            "它们会出现在私密文件夹底部的散项里，需要的话在那里单独还原。"
+                    } else ""
+                    Sheets.showConfirm(
+                        this, "把「${ref.name}」移出私密文件夹？",
+                        "它会回到相册首页，里面的照片视频也会重新出现在「全部 / 照片 / 视频」里。$extra",
+                        "移出"
+                    ) {
+                        repo.moveToFolder(ref, 0L)
+                        afterVaultChange("已移出私密文件夹")
+                    }
+                }
                 "把整个相册设为真隐藏" -> {
                     val items = repo.albumItems(ref.key)
                     // 必须挂回相册自己所在的文件夹，而不是当前浏览的这一层：
                     // 否则还原后这批文件会出现在父文件夹的底部「单独」一栏里
                     hideRealItems(items, if (ref.folderId != 0L) ref.folderId else folderId)
                 }
+                "选择" -> enterAlbumSelection(ref)
                 "还原这个相册的真隐藏内容（${realKeys.size} 项）" -> restoreRealKeys(realKeys)
                 "拖拽排序" -> beginAlbumDrag(ref, cell)
             }

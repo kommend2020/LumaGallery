@@ -37,7 +37,7 @@
 
 ## 安装
 
-在仓库右侧 **Releases** 下载 `LumaGallery-v1.11.1.apk` 直接安装即可，无需其他依赖。
+在仓库右侧 **Releases** 下载 `LumaGallery-v1.12.0.apk` 直接安装即可，无需其他依赖。
 
 ## 从源码构建
 

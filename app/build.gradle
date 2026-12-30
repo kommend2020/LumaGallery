@@ -11,8 +11,8 @@ android {
         applicationId "com.luma.gallery"
         minSdk 24
         targetSdk 33
-        versionCode 46
-        versionName "1.11.1"
+        versionCode 47
+        versionName "1.12.0"
     }
 
     // 发布签名请自备 keystore：新建 keystore.properties（不要提交到仓库），
